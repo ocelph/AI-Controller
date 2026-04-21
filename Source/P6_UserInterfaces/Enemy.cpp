@@ -2,6 +2,8 @@
 
 
 #include "Enemy.h"
+#include "BrainComponent.h"
+#include "EnemyAIController.h"
 #include "ProjectileActor.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -89,6 +91,7 @@ void AEnemy::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 
 void AEnemy::Ragdoll()
 {
+	Cast<AEnemyAIController>(GetController())->BrainComponent-> PauseLogic("Ragdolling!");
 	GetMesh()->SetCollisionProfileName("Ragdoll");
 	GetMesh()->SetSimulatePhysics(true);
 	GetCapsuleComponent()->SetCollisionProfileName("NoCollision");
@@ -98,6 +101,7 @@ void AEnemy::Ragdoll()
 
 void AEnemy::StopRagdoll()
 {
+	Cast<AEnemyAIController>(GetController())->BrainComponent-> ResumeLogic("Moving Again!");
 	GetMesh()->SetSimulatePhysics(false);
 	GetMesh()->SetCollisionProfileName("CharacterMesh");
 	GetCapsuleComponent()->SetWorldLocation(GetMesh()->GetSocketLocation("pelvis"));

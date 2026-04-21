@@ -30,7 +30,10 @@ public:
 	void OnSensesUpdated(const TArray<AActor*>& UpdatedActors);  // OnSensesUpdated is a function that will be called when our AI sight updates
 	
 	
-	//
+	// first four variables are setting for our enemy’s eyes:
+	//	-	how far they can see, 
+	//	-	how long they remember what they saw, and 
+	//	-	their field of view
 	UPROPERTY(EditAnywhere)
 	float SightRadius = 500;
 	
@@ -43,9 +46,10 @@ public:
 	UPROPERTY(EditAnywhere)
 	float FieldOfView = 45;
 	
-	UPROPERTY(EditAnywhere)
+	//  variable for how far we want them to patrol
 	float PatrolDistance = 2000;
 	
+	// variable for our enemy’s eyeballs, their new blackboard data, behaviour tree, and blackboard component 
 	UPROPERTY(EditAnywhere)
 	UAISenseConfig_Sight* SightConfiguration;
 	
@@ -57,6 +61,7 @@ public:
 	
 	UPROPERTY()
 	UBlackboardComponent* BlackboardComponent;
+	
 	
 	UPROPERTY()
 	UNavigationSystemV1* NavigationSystem;
