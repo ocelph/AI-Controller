@@ -3,6 +3,8 @@
 
 #include "EnemyAIController.h"
 
+#include "Enemy.h"
+
 AEnemyAIController::AEnemyAIController()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -28,6 +30,7 @@ AEnemyAIController::AEnemyAIController()
 void AEnemyAIController::BeginPlay()
 {
 	Super::BeginPlay();
+	//UE_LOG(LogTemp, Warning, TEXT("AIController Begin Play is working"));
 	
 	// Get access to the world navigation system, 
 	// then we tell our AI to use the provided blackboard  and start running the behaviour tree, 
@@ -35,6 +38,8 @@ void AEnemyAIController::BeginPlay()
 	NavigationSystem = Cast<UNavigationSystemV1>(GetWorld()->GetNavigationSystem());
 	UseBlackboard(AIBlackboard, BlackboardComponent);
 	RunBehaviorTree(BehaviourTree);
+	
+	//UE_LOG(LogTemp, Warning, TEXT("AIController BehaviourTree is ran"));
 	
 	GetPerceptionComponent()->OnPerceptionUpdated.AddDynamic(this, &AEnemyAIController::OnSensesUpdated);
 }
@@ -91,6 +96,31 @@ void AEnemyAIController::OnSensesUpdated(const TArray<AActor*>& UpdatedActors)
 				BlackboardComponent->SetValueAsVector("PlayerPosition",
 				TargetPlayer->GetActorLocation());
 			}
+		}
+	}
+}
+
+void AEnemyAIController::UpdateShootCheck()
+{
+	BlackboardComponent->SetValueAsBool("ShootPossible", false);
+	if (!TargetPlayer || !GetPawn())
+		return;
+	
+	// if location from Enemy and Player is kess tha 500 the shoot
+	if (FVector::Dist(TargetPlayer->GetActorLocation(), GetPawn()->GetActorLocation()) < 500)
+	{
+		BlackboardComponent->SetValueAsBool("ShootPossible", true);
+	}
+
+}
+
+void AEnemyAIController::Shoot()
+{
+	if (TargetPlayer && GetPawn())
+	{
+		if (AEnemy* CurrentPawn = Cast<AEnemy>(GetPawn()))
+		{
+			CurrentPawn->Shoot(TargetPlayer);
 		}
 	}
 }

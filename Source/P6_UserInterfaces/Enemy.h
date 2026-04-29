@@ -60,4 +60,6 @@ public:
 	float ReloadTimer;
 
 	bool bIsRagdolling = false;
+	
+	bool Shoot(AActor* ShootTarget);
 };
