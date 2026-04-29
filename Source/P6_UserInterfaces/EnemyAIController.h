@@ -69,4 +69,8 @@ public:
 	UPROPERTY()
 	APawn* TargetPlayer;
 	
+	void UpdateShootCheck();
+	
+	void Shoot();
+	
 };

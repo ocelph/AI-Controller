@@ -37,48 +37,48 @@ void AEnemy::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (!bCanShoot &&  !bIsRagdolling)
-	{
-		ReloadTimer += DeltaTime;
-		if (ReloadTimer >= ShootingDelay)
-		{
-			bCanShoot = true;
-			ReloadTimer = 0.0f;
-		}
-	}
-	
-	if (!Target)
-		return;
-	if (!ProjectileClass)
-		return;
-	
-	if (bCanShoot && FVector::Distance(GetActorLocation(), Target->GetActorLocation()) <= ShootRange)
-	{
-		FVector Location = GetActorLocation();
-		FVector Direction = Target->GetActorLocation() - Location;
-		Direction.Normalize();
-		FVector Forward = GetActorForwardVector();
-  
-		float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
-		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
-		
-		if (RotationAngleDeg <= FieldOfView)
-		{
-			FActorSpawnParameters SpawnParam = FActorSpawnParameters();
-			SpawnParam.bNoFail = false;
-			SpawnParam.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-     
-			FVector SpawnLocation = BulletOffset->GetComponentLocation();
-			FRotator SpawnRotation = Direction.Rotation();
-			AProjectileActor* Projectile = Cast<AProjectileActor>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &SpawnRotation, SpawnParam));
-
-			if (Projectile)
-			{
-				Projectile->Parent = this;
-				bCanShoot = false;
-			}
-		}
-	}
+	// if (!bCanShoot &&  !bIsRagdolling)
+	// {
+	// 	ReloadTimer += DeltaTime;
+	// 	if (ReloadTimer >= ShootingDelay)
+	// 	{
+	// 		bCanShoot = true;
+	// 		ReloadTimer = 0.0f;
+	// 	}
+	// }
+	//
+	// if (!Target)
+	// 	return;
+	// if (!ProjectileClass)
+	// 	return;
+	//
+	// if (bCanShoot && FVector::Distance(GetActorLocation(), Target->GetActorLocation()) <= ShootRange)
+	// {
+	// 	FVector Location = GetActorLocation();
+	// 	FVector Direction = Target->GetActorLocation() - Location;
+	// 	Direction.Normalize();
+	// 	FVector Forward = GetActorForwardVector();
+ //  
+	// 	float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
+	// 	float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
+	// 	
+	// 	if (RotationAngleDeg <= FieldOfView)
+	// 	{
+	// 		FActorSpawnParameters SpawnParam = FActorSpawnParameters();
+	// 		SpawnParam.bNoFail = false;
+	// 		SpawnParam.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+ //     
+	// 		FVector SpawnLocation = BulletOffset->GetComponentLocation();
+	// 		FRotator SpawnRotation = Direction.Rotation();
+	// 		AProjectileActor* Projectile = Cast<AProjectileActor>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &SpawnRotation, SpawnParam));
+	//
+	// 		if (Projectile)
+	// 		{
+	// 			Projectile->Parent = this;
+	// 			bCanShoot = false;
+	// 		}
+	// 	}
+	// }
 
 }
 
@@ -119,6 +119,37 @@ void AEnemy::DealDamage(float Damage)
 	{
 		Destroy();
 	}
+}
+
+bool AEnemy::Shoot(AActor* ShootTarget)
+{
+	if (!ShootTarget)
+		return false;
+	if (!ProjectileClass)
+		return false;
+	
+	FVector Direction = ShootTarget->GetActorLocation() - BulletOffset->GetComponentLocation();
+	Direction.Normalize();
+	
+	//  set up some Spawn Parameters. This will ensure that the projectile cannot fail to spawn and will spawn even if colliding with another object.
+	FActorSpawnParameters SpawnParam = FActorSpawnParameters();
+	SpawnParam.bNoFail = false;
+	SpawnParam.SpawnCollisionHandlingOverride =
+	 ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	FVector SpawnLocation = BulletOffset->GetComponentLocation();
+	FRotator SpawnRotation = Direction.Rotation();
+	
+	AProjectileActor* Projectile = Cast<AProjectileActor>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &SpawnRotation, SpawnParam));
+	
+	if (Projectile)
+	{
+		Projectile->Parent = this;
+		bCanShoot = false;
+	}
+	
+	return true;
+
 }
 
 
