@@ -124,3 +124,22 @@ void AEnemyAIController::Shoot()
 		}
 	}
 }
+
+void AEnemyAIController::UpdateReloadBoolNLocation()
+{
+	BlackboardComponent->SetValueAsBool("NeedAmmoReload", false);
+	if (AEnemy* CurrentPawn = Cast<AEnemy>(GetPawn()))
+	{
+		if (CurrentPawn->CurrentAmmo <=0)
+		{
+			BlackboardComponent->SetValueAsBool("NeedAmmoReload", true);
+			BlackboardComponent->SetValueAsVector("ReloadLocation", FVector(-1500,-1370,0));
+		}
+	}
+}
+
+void AEnemyAIController::Reload()
+{
+	if (AEnemy* CurrentPawn = Cast<AEnemy>(GetPawn()))
+		CurrentPawn->ReloadAmmo();
+}
