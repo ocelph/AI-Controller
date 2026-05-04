@@ -116,6 +116,7 @@ void AEnemyAIController::UpdateShootCheck()
 
 void AEnemyAIController::Shoot()
 {
+	
 	if (TargetPlayer && GetPawn())
 	{
 		if (AEnemy* CurrentPawn = Cast<AEnemy>(GetPawn()))
@@ -127,6 +128,7 @@ void AEnemyAIController::Shoot()
 
 void AEnemyAIController::UpdateReloadBoolNLocation()
 {
+	UE_LOG(LogTemp, Warning, TEXT("UpdateReloadBoolNLocation in AIEnemy Ctrl"));
 	BlackboardComponent->SetValueAsBool("NeedAmmoReload", false);
 	if (AEnemy* CurrentPawn = Cast<AEnemy>(GetPawn()))
 	{
@@ -140,6 +142,7 @@ void AEnemyAIController::UpdateReloadBoolNLocation()
 
 void AEnemyAIController::Reload()
 {
+	UE_LOG(LogTemp, Warning, TEXT("Reload in AIEnemy Ctrl"));
 	if (AEnemy* CurrentPawn = Cast<AEnemy>(GetPawn()))
 		CurrentPawn->ReloadAmmo();
 }

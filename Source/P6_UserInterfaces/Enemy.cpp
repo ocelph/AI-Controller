@@ -30,6 +30,7 @@ void AEnemy::BeginPlay()
 	Super::BeginPlay();
 	
 	Target = GetWorld()->GetFirstPlayerController()->GetCharacter();
+	UE_LOG(LogTemp, Warning, TEXT("Current ammo: %d in Enemy"), CurrentAmmo);
 }
 
 // Called every frame
@@ -123,6 +124,7 @@ void AEnemy::DealDamage(float Damage)
 
 bool AEnemy::Shoot(AActor* ShootTarget)
 {
+	UE_LOG(LogTemp, Warning, TEXT("Shoot in Enemy"));
 	if (CurrentAmmo<=0)
 		return false;
 	if (!ShootTarget)
@@ -165,6 +167,7 @@ bool AEnemy::Shoot(AActor* ShootTarget)
 
 void AEnemy::ReloadAmmo()
 {
+	UE_LOG(LogTemp, Warning, TEXT("Reload Ammo in Enemy "));
 	CurrentAmmo = MaxAmmo;
 	if (GEngine)
 	{
