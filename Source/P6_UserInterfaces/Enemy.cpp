@@ -123,6 +123,8 @@ void AEnemy::DealDamage(float Damage)
 
 bool AEnemy::Shoot(AActor* ShootTarget)
 {
+	if (CurrentAmmo<=0)
+		return false;
 	if (!ShootTarget)
 		return false;
 	if (!ProjectileClass)
@@ -148,8 +150,31 @@ bool AEnemy::Shoot(AActor* ShootTarget)
 		bCanShoot = false;
 	}
 	
+	CurrentAmmo--;
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Yellow,
+			FString::Printf(TEXT("Ammo Left: %d"), CurrentAmmo)
+		);
+	}
 	return true;
+}
 
+void AEnemy::ReloadAmmo()
+{
+	CurrentAmmo = MaxAmmo;
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Green,
+			FString::Printf(TEXT("Ammo Left: %d"), CurrentAmmo)
+		);
+	}
 }
 
 
