@@ -62,4 +62,11 @@ public:
 	bool bIsRagdolling = false;
 	
 	bool Shoot(AActor* ShootTarget);
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int MaxAmmo = 3;
+	int CurrentAmmo = 3;
+	
+	void ReloadAmmo();
+	
 };

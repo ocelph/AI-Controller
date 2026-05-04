@@ -73,4 +73,8 @@ public:
 	
 	void Shoot();
 	
+	void UpdateReloadBoolNLocation();
+	
+	void Reload();
+	
 };
